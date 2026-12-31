@@ -26,8 +26,10 @@ KEYWORDS_RESPONSES = {
 def analyze_and_respond_to_issues():
     issues = repo.get_issues(state='open')
     for issue in issues:
+        if issue.pull_request is not None:
+            continue
         if not issue.comments:  # Check if the issue has no comments yet
-            response = generate_response(issue.title + " " + issue.body)
+            response = generate_response(issue.title + " " + (issue.body or ""))
             if response:
                 issue.create_comment(response)
                 print(f'Responded to issue #{issue.number}')
